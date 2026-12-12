@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bucketlistt — Book Local Adventures & Weekend Trips</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      min-height: 100vh;
+      padding-bottom: 85px;
+      /* Full-Page Scenic Tourist Mountain & Lake Wallpaper */
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(241, 245, 249, 0.90) 38%, rgba(241, 245, 249, 0.94) 100%),
+        url('https://unsplash.com') center/cover fixed no-repeat;
+    }
+
+    /* Full-Screen Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span { color: #38bdf8; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-pill:hover { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    .nav-pill.highlight {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* Full-Width Hero Banner with Scenic Tourist Background */
+    .hero {
+      background:
+        linear-gradient(115deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.55) 100%),
+        url('https://unsplash.com') center/cover no-repeat;
+      color: #ffffff;
+      padding: 48px 24px 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 20px; }
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.6vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -0.6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    .hero p {
+      font-size: 15.5px;
+      color: #f1f5f9;
+      line-height: 1.5;
+      margin-bottom: 22px;
+      max-width: 600px;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 8px 8px 8px 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      max-width: 620px;
+      gap: 10px;
+    }
+    .search-bar input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .search-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 16px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 2px;
+    }
+    .stat-box span { font-size: 12.5px; color: #f8fafc; }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 24px 10px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .chips-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips-wrap::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.92);
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .chip:hover { border-color: #2563eb; color: #2563eb; }
+    .chip.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .result-badge {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Responsive Multi-Column Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.15);
+    }
+
+    /* Scenic Tourist Photo Header on Every Card */
+    .card-top {
+      padding: 16px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 195px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .bg-bungee { background-color: #991b1b; }
+    .bg-rafting { background-color: #1e3a8a; }
+    .bg-safari { background-color: #78350f; }
+    .bg-para { background-color: #064e3b; }
+    .bg-trek { background-color: #1e1b4b; }
+    .bg-water { background-color: #164e63; }
+
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .discount-pill {
+      background: #facc15;
+      color: #0f172a;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    .highlight-strip {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+    .card-title { font-size: 17.5px; font-weight: 800; margin-bottom: 5px; color: #0f172a; }
+    .card-meta { font-size: 12.5px; color: #64748b; margin-bottom: 14px; }
+
+    .price-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .price-top-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .old-price { font-size: 13px; color: #94a3b8; text-decoration: line-through; }
+    .save-tag {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .new-price { font-size: 22px; font-weight: 800; color: #0f172a; }
+    .new-price small { font-size: 12px; font-weight: 600; color: #64748b; }
+    .pay-10 { display: block; font-size: 12px; color: #2563eb; font-weight: 700; margin-top: 3px; }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 8px;
+    }
+    .btn-share {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 10px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-share:hover { background: #d1fae5; }
+    .btn-book {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-book:hover { background: #1d4ed8; }
+
+    /* Travel Now Pay Later Section */
+    .bnpl-section {
+      margin-top: 36px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #bfdbfe;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .bnpl-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .bnpl-grid { grid-template-columns: 1fr; }
+    }
+    .bnpl-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .bnpl-section h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .bnpl-subtitle { font-size: 14px; color: #475569; line-height: 1.5; margin-bottom: 16px; }
+    .bnpl-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .bnpl-steps { grid-template-columns: 1fr; }
+    }
+    .bnpl-step {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      border-radius: 14px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .bnpl-step strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .bnpl-step p { font-size: 12.5px; color: #64748b; line-height: 1.4; }
+    .bnpl-btn {
+      padding: 13px 22px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bnpl-btn:hover { background: #1d4ed8; }
+    #bnplStatusMsg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #15803d;
+    }
+
+    /* Mobile Bottom Bar */
+    .bottom-nav { display: none; }
+    @media (max-width: 768px) {
+      .bottom-nav {
+        display: grid;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 8px 10px;
+        z-index: 50;
+      }
+      .nav-btn {
+        background: none;
+        border: none;
+        padding: 8px 4px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #64748b;
+        cursor: pointer;
+        border-radius: 10px;
+      }
+      .nav-btn.active { color: #2563eb; background: #eff6ff; }
+    }
+
+    /* Booking & Trips Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 450px;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .close-x {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .form-group { margin: 12px 0; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14.5px;
+      background: #ffffff;
+    }
+    .confirm-btn {
+      width: 100%;
+      padding: 13px;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .confirm-btn:hover { background: #15803d; }
+    .trip-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Screen Sticky Header -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">Bucket<span>listt</span></div>
+      <div class="nav-actions">
+        <button class="nav-pill" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠 Explore</button>
+        <button class="nav-pill" onclick="openTripsModal()">🎟️ My Trips (<span id="topTripBadge">0</span>)</button>
+        <button class="nav-pill highlight" onclick="openSupport()">💬 24/7 Help</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Full-Width Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">⚡ Up to 40% Off • Zero Agent Commission</div>
+        <h1>Book Verified Adventures &amp; Weekend Trips in 2 Minutes.</h1>
+        <p>No middlemen, no hidden charges. Lock your spot with just 10% advance or pay 50% before your trip and the rest in 30 days at 0% interest.</p>
+        <div class="search-bar">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search bungee, rafting, Goa, Manali, Kasol..." oninput="renderCards()" />
+          <button class="search-btn" onclick="renderCards()">Search</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>Up to 40%</strong>
+          <span>Direct Operator Discount</span>
+        </div>
+        <div class="stat-box">
+          <strong>10% / 50%</strong>
+          <span>Flexible Advance Options</span>
+        </div>
+        <div class="stat-box">
+          <strong>100% Safe</strong>
+          <span>ATOAI Certified Partners</span>
+        </div>
+        <div class="stat-box">
+          <strong>2 Mins</strong>
+          <span>Instant WhatsApp Ticket</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="main-wrap">
+    <div class="filter-bar">
+      <div class="chips-wrap">
+        <button class="chip active" onclick="selectCity('All', this)">All Destinations (16)</button>
+        <button class="chip" onclick="selectCity('Rishikesh', this)">Rishikesh</button>
+        <button class="chip" onclick="selectCity('Manali', this)">Manali</button>
+        <button class="chip" onclick="selectCity('Goa', this)">Goa</button>
+        <button class="chip" onclick="selectCity('Jaipur', this)">Jaipur</button>
+        <button class="chip" onclick="selectCity('Mussoorie', this)">Mussoorie</button>
+        <button class="chip" onclick="selectCity('Bir Billing', this)">Bir Billing</button>
+        <button class="chip" onclick="selectCity('Kasol', this)">Kasol</button>
+        <button class="chip" onclick="selectCity('Lonavala', this)">Lonavala</button>
+        <button class="chip" onclick="selectCity('Jim Corbett', this)">Jim Corbett</button>
+      </div>
+      <div class="result-badge" id="resultCount">16 Adventures Available</div>
+    </div>
+
+    <!-- Full-Screen Responsive Cards Grid with Scenic Tourist Photos -->
+    <div class="cards-grid" id="cardsContainer"></div>
+
+    <!-- Travel Now Pay Later Banner -->
+    <section class="bnpl-section">
+      <div class="bnpl-grid">
+        <div>
+          <span class="bnpl-badge">⚡ 50% Before Trip • 30 Days 0% Interest</span>
+          <h2>Travel Now, Pay Later</h2>
+          <p class="bnpl-subtitle">
+            Short on full cash right now? Pay just 50% before your trip starts and get a 30-day 0% interest timeline for the remaining balance.
+          </p>
+          <button class="bnpl-btn" onclick="checkBnplEligibility()">
+            Unlock ₹15,000 Pay-Later Credit
+          </button>
+          <div id="bnplStatusMsg"></div>
+        </div>
+        <div class="bnpl-steps">
+          <div class="bnpl-step">
+            <span class="step-num">1</span>
+            <strong>50% Before Your Trip</strong>
+            <p>Pay just 50% of the discounted trip cost before your trip starts to confirm your slot.</p>
+          </div>
+          <div class="bnpl-step">
+            <span class="step-num">2</span>
+            <strong>Go on Your Trip Worry-Free</strong>
+            <p>Enjoy your adventure without paying the full amount upfront when short on cash.</p>
+          </div>
+          <div class="bnpl-step">
+            <span class="step-num">3</span>
+            <strong>30 Days 0% Interest</strong>
+            <p>Clear the remaining 50% within the 30-day timeline at 0% interest (interest applies after due date).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠 Explore</button>
+    <button class="nav-btn" onclick="openTripsModal()">🎟️ My Trips (<span id="tripBadge">0</span>)</button>
+    <button class="nav-btn" onclick="openSupport()">💬 24/7 Help</button>
+  </nav>
+
+  <!-- Simple 1-Step Booking Modal -->
+  <div class="modal" id="bookingModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Activity Name</h3>
+        <button class="close-x" onclick="closeModal()">✕</button>
+      </div>
+      <p id="modalSub" style="font-size:13px; color:#16a34a; font-weight:700; margin-bottom:6px;"></p>
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="userName" placeholder="Enter your full name" />
+      </div>
+      <div class="form-group">
+        <label>Select Trip Date</label>
+        <input type="date" id="tripDate" />
+      </div>
+      <div class="form-group">
+        <label>Number of People (Group Split)</label>
+        <input type="number" id="guestCount" value="2" min="1" max="20" oninput="updateSplit()" />
+      </div>
+      <div class="form-group">
+        <label>Choose Easy Payment Option</label>
+        <select id="paymentOption" onchange="updateSplit()">
+          <option value="advance">10% Advance Lock (Pay 90% on site)</option>
+          <option value="bnpl">Travel Now, Pay Later (50% Before Trip • 30 Days 0% Interest)</option>
+        </select>
+      </div>
+
+      <p id="splitInfo" style="font-size:13px; background:#f1f5f9; padding:12px; border-radius:12px; margin-bottom:14px; line-height:1.5;"></p>
+      <button class="confirm-btn" onclick="confirmBooking()">Confirm &amp; Lock Spot</button>
+    </div>
+  </div>
+
+  <!-- My Trips Modal -->
+  <div class="modal" id="tripsModal" onclick="if(event.target===this) closeTripsModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎟️ My Booked Trips</h3>
+        <button class="close-x" onclick="closeTripsModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:#64748b; margin-bottom:12px;">Your instant booking passes:</p>
+      <div id="savedTripsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const activities = [
+      {
+        title: "Maa Ganga Bungee (219m)",
+        city: "Rishikesh",
+        tag: "India's Highest • Free Video",
+        meta: "Pickup from Tapovan • Instant Confirmation",
+        old: 7000,
+        price: 5800,
+        bg: "bg-bungee",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "16 KM River Rafting + Cliff Jump",
+        city: "Rishikesh",
+        tag: "8 Rapids • GoPro Video",
+        meta: "Shivpuri to NIM Beach • Certified Guide",
+        old: 1500,
+        price: 999,
+        bg: "bg-rafting",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Extreme Highest Bungee (117m)",
+        city: "Rishikesh",
+        tag: "Shivpuri • Video Included",
+        meta: "Jump Master Certified • Instant Slot",
+        old: 5500,
+        price: 4600,
+        bg: "bg-bungee",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Hot Air Balloon Safari",
+        city: "Jaipur",
+        tag: "Sunrise View • Family Friendly",
+        meta: "Amer Fort Skyline • Refreshments Included",
+        old: 14500,
+        price: 11999,
+        bg: "bg-safari",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Skywing Paragliding",
+        city: "Mussoorie",
+        tag: "Valley View • Certified Pilot",
+        meta: "2000ft High Fly • Safety Gear Included",
+        old: 3800,
+        price: 2999,
+        bg: "bg-para",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Himalayan Bungee Jump",
+        city: "Jim Corbett",
+        tag: "Jungle Valley • Safe Harness",
+        meta: "Kosi River View • Free Certificate",
+        old: 4800,
+        price: 3999,
+        bg: "bg-bungee",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Bir Billing Tandem Paragliding",
+        city: "Bir Billing",
+        tag: "World's 2nd Highest • 20 Min Fly",
+        meta: "Billing Takeoff to Landing Site • GoPro",
+        old: 3500,
+        price: 2499,
+        bg: "bg-para",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Solang Valley Snow ATV & Zipline",
+        city: "Manali",
+        tag: "Snow Trail • Dual Combo",
+        meta: "Solang Ropeway Point • Helmet & Gear",
+        old: 2200,
+        price: 1499,
+        bg: "bg-trek",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Grand Island Scuba Diving + Watersports",
+        city: "Goa",
+        tag: "5-in-1 Combo • Underwater Video",
+        meta: "Calangute Pickup • Boat & Lunch Included",
+        old: 2800,
+        price: 1799,
+        bg: "bg-water",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Kheerganga Overnight Forest Trek & Camp",
+        city: "Kasol",
+        tag: "Bonfire + Meals • Group Batch",
+        meta: "Barshaini Start • Dome Tent Stay",
+        old: 1800,
+        price: 1199,
+        bg: "bg-trek",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Giant Swing & Flying Fox Combo",
+        city: "Rishikesh",
+        tag: "83m Freefall • Adrenaline Rush",
+        meta: "Mohanchatti Jump Zone • Video Option",
+        old: 4500,
+        price: 3499,
+        bg: "bg-bungee",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Pawna Lake Night Camping & BBQ",
+        city: "Lonavala",
+        tag: "Live Music • Lakefront Tents",
+        meta: "Unlimited Dinner + Breakfast • Bonfire",
+        old: 1600,
+        price: 999,
+        bg: "bg-trek",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Beas River White Water Rafting (14 KM)",
+        city: "Manali",
+        tag: "Grade 3 Rapids • Wetsuit Included",
+        meta: "Babeli to Jhiri • Certified Raft Team",
+        old: 1400,
+        price: 899,
+        bg: "bg-rafting",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Dudhsagar Waterfall Jeep Safari & Spice Tour",
+        city: "Goa",
+        tag: "Off-Road 4x4 • Life Jacket",
+        meta: "Mollem Forest Entry • Traditional Lunch",
+        old: 2500,
+        price: 1699,
+        bg: "bg-safari",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Tosh Valley Cafe Hopping & Riverside Camp",
+        city: "Kasol",
+        tag: "2D/1N Stay • Mountain View",
+        meta: "Guided Village Walk • Dinner & Breakfast",
+        old: 2100,
+        price: 1399,
+        bg: "bg-trek",
+        img: "https://unsplash.com"
+      },
+      {
+        title: "Nahargarh Night Cycling & Sunrise Breakfast",
+        city: "Jaipur",
+        tag: "Geared Cycles • Fort View",
+        meta: "Pink City Heritage Route • Safety Van",
+        old: 1200,
+        price: 799,
+        bg: "bg-safari",
+        img: "https://unsplash.com"
+      }
+    ];
+
+    let selectedCity = "All";
+    let currentItem = null;
+    let paymentMode = "advance";
+    let savedTrips = [];
+
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+    document.getElementById("tripDate").value = tomorrow;
+
+    function renderCards() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const container = document.getElementById("cardsContainer");
+      const filtered = activities.filter(a =>
+        (selectedCity === "All" || a.city === selectedCity) &&
+        (a.title.toLowerCase().includes(q) || a.city.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q))
+      );
+
+      document.getElementById("resultCount").innerText = filtered.length + " Adventure" + (filtered.length === 1 ? "" : "s") + " Available";
+      container.innerHTML = "";
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px 10px; color:#334155; font-size:15px; background:rgba(255,255,255,0.9); border-radius:16px;">No adventures matched your search. Try another city or keyword!</div>';
+        return;
+      }
+
+      filtered.forEach((item, idx) => {
+        const advance = Math.round(item.price * 0.10);
+        const halfPay = Math.round(item.price * 0.50);
+        const savings = item.old - item.price;
+        const discountPct = Math.round((savings / item.old) * 100);
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top ${item.bg}" style="background-image: linear-gradient(180deg, rgba(15,23,42,0.42) 0%, rgba(15,23,42,0.10) 45%, rgba(15,23,42,0.78) 100%), url('${item.img}');">
+            <div class="tag-row">
+              <span class="tag">📍 ${item.city}</span>
+              <span class="discount-pill">${discountPct}% OFF</span>
+            </div>
+            <div class="highlight-strip">${item.tag}</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${item.title}</div>
+              <div class="card-meta">${item.meta}</div>
+            </div>
+            <div>
+              <div class="price-box">
+                <div class="price-top-line">
+                  <span class="old-price">₹${item.old}</span>
+                  <span class="save-tag">Save ₹${savings}</span>
+                </div>
+                <div class="new-price">₹${item.price} <small>/ person</small></div>
+                <span class="pay-10">Lock at ₹${advance} (10%) or ₹${halfPay} Pay Later</span>
+              </div>
+              <div class="btn-group">
+                <button class="btn-share" id="shareBtn_${idx}">📲 Share</button>
+                <button class="btn-book" id="bookBtn_${idx}">Book Now →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelector("#shareBtn_" + idx).addEventListener("click", () => sharePlan(item.title, item.price, discountPct));
+        card.querySelector("#bookBtn_" + idx).addEventListener("click", () => openModal(item));
+        container.appendChild(card);
+      });
+    }
+
+    function selectCity(city, el) {
+      selectedCity = city;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      renderCards();
+    }
+
+    function sharePlan(title, price, discountPct) {
+      const text = "Bhai, " + title + " par abhi " + discountPct + "% OFF chal raha hai! Sirf ₹" + Math.round(price * 0.1) + " advance dekar slot lock ho jayega (Total ₹" + price + "/person). Chalega?";
+      window.open("https://whatsapp.com" + encodeURIComponent(text), "_blank");
+    }
+
+    function setPaymentMode(mode) {
+      paymentMode = mode;
+      const selectEl = document.getElementById("paymentOption");
+      if (selectEl) selectEl.value = mode;
+      if (currentItem) updateSplit();
+    }
+
+    function checkBnplEligibility() {
+      setPaymentMode("bnpl");
+      document.getElementById("bnplStatusMsg").innerText = "🎉 Approved! ₹15,000 Travel Credit unlocked (Pay 50% Before Trip + 30 Days 0% Interest).";
+      window.scrollTo({ top: 380, behavior: "smooth" });
+    }
+
+    function openModal(item) {
+      currentItem = item;
+      const savings = item.old - item.price;
+      const discountPct = Math.round((savings / item.old) * 100);
+      document.getElementById("modalTitle").innerText = item.title;
+      document.getElementById("modalSub").innerText = "📍 " + item.city + " • ₹" + item.price + "/person (" + discountPct + "% OFF • You Save ₹" + savings + "/person)";
+      document.getElementById("paymentOption").value = paymentMode;
+      document.getElementById("bookingModal").style.display = "flex";
+      updateSplit();
+    }
+
+    function updateSplit() {
+      if (!currentItem) return;
+      const count = Math.max(1, parseInt(document.getElementById("guestCount").value) || 1);
+      const mode = document.getElementById("paymentOption").value;
+      paymentMode = mode;
+      const total = currentItem.price * count;
+      const totalSavings = (currentItem.old - currentItem.price) * count;
+      const btn = document.querySelector(".confirm-btn");
+
+      if (mode === "bnpl") {
+        const half = Math.round(total * 0.5);
+        document.getElementById("splitInfo").innerHTML =
+          "⚡ <b>Pay-Later Plan (" + count + (count === 1 ? " Person" : " People") + " • Total Discount: ₹" + totalSavings + "):</b><br>" +
+          "• Before Trip (50%): <b>₹" + half + "</b><br>" +
+          "• Remaining 50%: <b>₹" + (total - half) + "</b> within 30 Days (0% Interest; interest applies after due date)";
+        btn.innerText = "Confirm & Pay ₹" + half + " (50% Before Trip)";
+      } else {
+        const totalAdvance = Math.round(currentItem.price * 0.10) * count;
+        document.getElementById("splitInfo").innerHTML =
+          "👥 <b>" + count + " People Total: ₹" + total + "</b> <span style='color:#15803d;font-weight:700;'>(You Save ₹" + totalSavings + ")</span><br>" +
+          "• Pay Now (10% Advance): <b>₹" + totalAdvance + "</b><br>" +
+          "• Pay at Location: <b>₹" + (total - totalAdvance) + "</b>";
+        btn.innerText = "Confirm & Lock at ₹" + totalAdvance;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("bookingModal").style.display = "none";
+    }
+
+    function confirmBooking() {
+      const name = document.getElementById("userName").value.trim() || "Guest Traveler";
+      const date = document.getElementById("tripDate").value || tomorrow;
+      const count = Math.max(1, parseInt(document.getElementById("guestCount").value) || 1);
+      const mode = document.getElementById("paymentOption").value;
+      const planText = mode === "bnpl"
+        ? "Travel Now, Pay Later (50% Before Trip • 30-Day Timeline)"
+        : "10% Advance (₹" + (Math.round(currentItem.price * 0.10) * count) + " Paid)";
+
+      savedTrips.unshift({
+        name: name,
+        title: currentItem.title,
+        city: currentItem.city,
+        date: date,
+        guests: count,
+        plan: planText
+      });
+
+      document.getElementById("tripBadge").innerText = savedTrips.length;
+      document.getElementById("topTripBadge").innerText = savedTrips.length;
+      alert("🎉 Booking Confirmed for " + name + "!\nActivity: " + currentItem.title + "\nDate: " + date + " (" + count + " People)\nPlan: " + planText + "\n\nView your pass anytime in 'My Trips'.");
+      closeModal();
+    }
+
+    function openTripsModal() {
+      const list = document.getElementById("savedTripsList");
+      if (savedTrips.length === 0) {
+        list.innerHTML = '<p style="font-size:13.5px; color:#64748b; padding:14px 0;">No trips booked yet. Click <b>Book Now</b> on any adventure to get started!</p>';
+      } else {
+        list.innerHTML = savedTrips.map(t =>
+          '<div class="trip-item">' +
+            '<strong>' + t.title + '</strong> (' + t.city + ')<br>' +
+            '👤 ' + t.name + ' • 📅 ' + t.date + ' • 👥 ' + t.guests + ' People<br>' +
+            '💳 <span style="color:#16a34a; font-weight:700;">' + t.plan + '</span>' +
+          '</div>'
+        ).join("");
+      }
+      document.getElementById("tripsModal").style.display = "flex";
+    }
+
+    function closeTripsModal() {
+      document.getElementById("tripsModal").style.display = "none";
+    }
+
+    function openSupport() {
+      const msg = "Hi Bucketlistt Team! I need help with booking an adventure.";
+      window.open("https://whatsapp.com" + encodeURIComponent(msg), "_blank");
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
